@@ -1,8 +1,8 @@
-
 import streamlit as st
 import pandas as pd
 import joblib
 import re
+import nltk
 from collections import Counter
 
 from nltk.corpus import stopwords
@@ -18,6 +18,41 @@ st.set_page_config(
     page_icon="📊",
     layout="wide"
 )
+
+
+# --------------------------------
+# DOWNLOAD REQUIRED NLTK RESOURCES
+# --------------------------------
+
+@st.cache_resource
+def download_nltk_resources():
+    """Download NLTK data required by the app, if it is not available."""
+    resources = {
+        "stopwords": "corpora/stopwords",
+        "wordnet": "corpora/wordnet",
+        "omw-1.4": "corpora/omw-1.4",
+    }
+
+    for package, resource_path in resources.items():
+        try:
+            nltk.data.find(resource_path)
+        except LookupError:
+            downloaded = nltk.download(package, quiet=True)
+            if not downloaded:
+                raise RuntimeError(
+                    f"Unable to download the NLTK resource: {package}"
+                )
+
+    return True
+
+
+try:
+    download_nltk_resources()
+except Exception as error:
+    st.error(f"Unable to prepare required language resources: {error}")
+    st.stop()
+
+
 
 
 # --------------------------------
