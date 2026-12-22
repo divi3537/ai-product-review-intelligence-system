@@ -1,5 +1,7 @@
 # AI Product Review Intelligence System
+## Live Demo
 
+[Try the AI Product Review Intelligence System](https://ai-appuct-review-intelligence-system-4njwfwqvzvycvgxbzl7vl9.streamlit.app/)
 An end-to-end Machine Learning and Natural Language Processing project that analyzes customer product reviews, predicts sentiment, identifies common customer complaints, and generates actionable business recommendations.
 
 ## Project Overview
